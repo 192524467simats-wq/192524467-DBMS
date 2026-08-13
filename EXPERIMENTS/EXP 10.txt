@@ -1,0 +1,115 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 9
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> USE DBMS_LAB;
+Database changed
+mysql>
+mysql> -- 1. Display students who scored more than the average mark
+mysql> SELECT S.RegNo, S.Name, ST.Marks
+    -> FROM STUDENT S
+    -> JOIN STUDENT3 ST
+    -> ON S.RegNo = ST.RegNo
+    -> WHERE ST.Marks > (
+    ->     SELECT AVG(Marks)
+    ->     FROM STUDENT3
+    -> );
++-------+-------+-------+
+| RegNo | Name  | Marks |
++-------+-------+-------+
+|   101 | Arun  |    85 |
+|   102 | Priya |    90 |
++-------+-------+-------+
+2 rows in set (0.03 sec)
+
+mysql>
+mysql> -- 2. Display the student who scored the highest mark
+mysql> SELECT S.RegNo, S.Name, ST.Marks
+    -> FROM STUDENT S
+    -> JOIN STUDENT3 ST
+    -> ON S.RegNo = ST.RegNo
+    -> WHERE ST.Marks = (
+    ->     SELECT MAX(Marks)
+    ->     FROM STUDENT3
+    -> );
++-------+-------+-------+
+| RegNo | Name  | Marks |
++-------+-------+-------+
+|   102 | Priya |    90 |
++-------+-------+-------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 3. Display the student who scored the lowest mark
+mysql> SELECT S.RegNo, S.Name, ST.Marks
+    -> FROM STUDENT S
+    -> JOIN STUDENT3 ST
+    -> ON S.RegNo = ST.RegNo
+    -> WHERE ST.Marks = (
+    ->     SELECT MIN(Marks)
+    ->     FROM STUDENT3
+    -> );
++-------+---------+-------+
+| RegNo | Name    | Marks |
++-------+---------+-------+
+|   103 | Karthik |    78 |
++-------+---------+-------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 4. Display faculty members whose joining date
+mysql> -- is earlier than the average joining date
+mysql> SELECT *
+    -> FROM FACULTY
+    -> WHERE DOJ < (
+    ->     SELECT AVG(DOJ)
+    ->     FROM FACULTY
+    -> );
++-------+---------+--------+------------+------------+------------+------+
+| FACNO | FACNAME | GENDER | DOB        | DOJ        | MOBILENO   | DEPT |
++-------+---------+--------+------------+------------+------------+------+
+| F001  | Kamal   | M      | 1980-03-15 | 2010-06-01 | 9876500001 | CSE  |
+| F002  | Mohan   | M      | 1975-07-20 | 2008-04-15 | 9876500002 | IT   |
++-------+---------+--------+------------+------------+------------+------+
+2 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 5. Display students whose marks are greater than 80
+mysql> SELECT S.RegNo, S.Name, ST.Marks
+    -> FROM STUDENT S
+    -> JOIN STUDENT3 ST
+    -> ON S.RegNo = ST.RegNo
+    -> WHERE ST.Marks > 80;
++-------+-------+-------+
+| RegNo | Name  | Marks |
++-------+-------+-------+
+|   101 | Arun  |    85 |
+|   102 | Priya |    90 |
++-------+-------+-------+
+2 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 6. Display the course having the highest course number
+mysql> SELECT *
+    -> FROM COURSE
+    -> WHERE CourseNo = (
+    ->     SELECT MAX(CourseNo)
+    ->     FROM COURSE
+    -> );
++----------+------------+------------+-------+--------+-------+
+| COURSENO | COURSEDESC | COURSETYPE | SEMNO | HALLNO | FACNO |
++----------+------------+------------+-------+--------+-------+
+| C03      | Python     | P          | 5     | H003   | F003  |
++----------+------------+------------+-------+--------+-------+
+1 row in set (0.02 sec)
+
+mysql>

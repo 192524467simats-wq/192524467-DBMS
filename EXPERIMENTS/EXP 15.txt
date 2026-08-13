@@ -1,0 +1,70 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 14
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> USE DBMS_LAB;
+Database changed
+mysql>
+mysql> DROP TABLE IF EXISTS EMPLOYEES_AUDIT;
+Query OK, 0 rows affected, 1 warning (0.02 sec)
+
+mysql>
+mysql> CREATE TABLE EMPLOYEES_AUDIT
+    -> (
+    ->     ID INT,
+    ->     Name VARCHAR(100),
+    ->     Email VARCHAR(100),
+    ->     Action_Date DATETIME
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> DROP TRIGGER IF EXISTS student_update_trigger;
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+mysql>
+mysql> DELIMITER $$
+mysql>
+mysql> CREATE TRIGGER student_update_trigger
+    -> BEFORE UPDATE ON STUDENT
+    -> FOR EACH ROW
+    -> BEGIN
+    ->     INSERT INTO EMPLOYEES_AUDIT
+    ->     VALUES
+    ->     (
+    ->         OLD.RegNo,
+    ->         OLD.Name,
+    ->         OLD.City,
+    ->         NOW()
+    ->     );
+    -> END $$
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>
+mysql> DELIMITER ;
+mysql>
+mysql> UPDATE STUDENT
+    -> SET City = 'Chennai'
+    -> WHERE RegNo = 101;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> SELECT * FROM EMPLOYEES_AUDIT;
++------+------+-------+---------------------+
+| ID   | Name | Email | Action_Date         |
++------+------+-------+---------------------+
+|  101 | Arun | Salem | 2026-08-13 08:17:53 |
++------+------+-------+---------------------+
+1 row in set (0.00 sec)
+
+mysql>

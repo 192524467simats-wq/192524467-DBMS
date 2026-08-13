@@ -1,0 +1,88 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> USE DBMS_LAB;
+Database changed
+mysql>
+mysql> CREATE VIEW STUDENT_VIEW AS
+    -> SELECT RegNo, Name, Gender, DOB, City
+    -> FROM STUDENT;
+ERROR 1050 (42S01): Table 'STUDENT_VIEW' already exists
+mysql>
+mysql> SELECT * FROM STUDENT_VIEW;
++-------+---------+--------+------------+------------+
+| regno | name    | gender | dob        | city       |
++-------+---------+--------+------------+------------+
+|   101 | Arun    | M      | 2004-05-12 | Salem      |
+|   102 | Priya   | F      | 2004-08-20 | Chennai    |
+|   103 | Karthik | M      | 2004-01-15 | Madurai    |
+|   104 | Divya   | F      | 2004-09-10 | Coimbatore |
+|   105 | Ramesh  | M      | 2004-11-25 | Erode      |
++-------+---------+--------+------------+------------+
+5 rows in set (0.03 sec)
+
+mysql>
+mysql> CREATE VIEW FACULTY_VIEW AS
+    -> SELECT FacNo, FacName, Gender, DOB, DOJ, Dept
+    -> FROM FACULTY;
+ERROR 1050 (42S01): Table 'FACULTY_VIEW' already exists
+mysql>
+mysql> SELECT * FROM FACULTY_VIEW;
++-------+---------+--------+------------+------------+------+
+| FacNo | FacName | Gender | DOB        | DOJ        | Dept |
++-------+---------+--------+------------+------------+------+
+| F001  | Kamal   | M      | 1980-03-15 | 2010-06-01 | CSE  |
+| F002  | Mohan   | M      | 1975-07-20 | 2008-04-15 | IT   |
+| F003  | Ratnam  | F      | 1982-11-10 | 2012-09-20 | ECE  |
++-------+---------+--------+------------+------------+------+
+3 rows in set (0.02 sec)
+
+mysql>
+mysql> CREATE VIEW COURSE_VIEW AS
+    -> SELECT CourseNo, CourseDesc, CourseType, SemNo, HallNo
+    -> FROM COURSE;
+ERROR 1050 (42S01): Table 'COURSE_VIEW' already exists
+mysql>
+mysql> SELECT * FROM COURSE_VIEW;
++----------+------------+------------+-------+--------+
+| CourseNo | CourseDesc | CourseType | SemNo | HallNo |
++----------+------------+------------+-------+--------+
+| C01      | DBMS       | T          | 3     | H001   |
+| C02      | JAVA       | T          | 4     | H002   |
+| C03      | Python     | P          | 5     | H003   |
++----------+------------+------------+-------+--------+
+3 rows in set (0.02 sec)
+
+mysql>
+mysql> CREATE VIEW STUDENT_MARKS_VIEW AS
+    -> SELECT S.RegNo, S.Name, ST.Marks
+    -> FROM STUDENT S
+    -> INNER JOIN STUDENT3 ST
+    -> ON S.RegNo = ST.RegNo;
+ERROR 1050 (42S01): Table 'STUDENT_MARKS_VIEW' already exists
+mysql>
+mysql> SELECT * FROM STUDENT_MARKS_VIEW;
++-------+---------+-------+
+| RegNo | Name    | Marks |
++-------+---------+-------+
+|   101 | Arun    |    85 |
+|   102 | Priya   |    90 |
+|   103 | Karthik |    78 |
++-------+---------+-------+
+3 rows in set (0.02 sec)
+
+mysql>
+mysql> DROP VIEW STUDENT_VIEW;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql>
