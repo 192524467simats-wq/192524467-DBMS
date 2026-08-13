@@ -1,0 +1,79 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 15
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> USE DBMS_LAB;
+Database changed
+mysql>
+mysql> SELECT REPLACE('HELLO WORLD','WORLD','MYSQL') AS Replace_Result;
++----------------+
+| Replace_Result |
++----------------+
+| HELLO MYSQL    |
++----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT REPEAT('MYSQL ',3) AS Repeat_Result;
++--------------------+
+| Repeat_Result      |
++--------------------+
+| MYSQL MYSQL MYSQL  |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT REVERSE('MYSQL') AS Reverse_Result;
++----------------+
+| Reverse_Result |
++----------------+
+| LQSYM          |
++----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT RIGHT('DATABASE',4) AS Right_Result;
++--------------+
+| Right_Result |
++--------------+
+| BASE         |
++--------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT LEFT('DATABASE',4) AS Left_Result;
++-------------+
+| Left_Result |
++-------------+
+| DATA        |
++-------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT RPAD('MYSQL',10,'*') AS Rpad_Result;
++-------------+
+| Rpad_Result |
++-------------+
+| MYSQL*****  |
++-------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT LPAD('MYSQL',10,'*') AS Lpad_Result;
++-------------+
+| Lpad_Result |
++-------------+
+| *****MYSQL  |
++-------------+
+1 row in set (0.02 sec)
+
+mysql>

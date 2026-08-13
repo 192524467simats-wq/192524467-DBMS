@@ -1,0 +1,97 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 18
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> USE DBMS_LAB;
+Database changed
+mysql>
+mysql> DELIMITER $$
+mysql>
+mysql> CREATE FUNCTION Income_Level(monthly_value INT)
+    -> RETURNS VARCHAR(20)
+    -> DETERMINISTIC
+    -> BEGIN
+    ->     DECLARE income_level VARCHAR(20);
+    ->
+    ->     CASE
+    ->         WHEN monthly_value <= 4000 THEN
+    ->             SET income_level = 'Low Income';
+    ->         WHEN monthly_value <= 5000 THEN
+    ->             SET income_level = 'Avg Income';
+    ->         ELSE
+    ->             SET income_level = 'High Income';
+    ->     END CASE;
+    ->
+    ->     RETURN income_level;
+    -> END $$
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> CREATE FUNCTION Income_Loop()
+    -> RETURNS INT
+    -> DETERMINISTIC
+    -> BEGIN
+    ->     DECLARE income INT DEFAULT 1000;
+    ->
+    ->     income_loop: LOOP
+    ->         SET income = income + 1000;
+    ->
+    ->         IF income < 4000 THEN
+    ->             ITERATE income_loop;
+    ->         END IF;
+    ->
+    ->         LEAVE income_loop;
+    ->     END LOOP;
+    ->
+    ->     RETURN income;
+    -> END $$
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>
+mysql> DELIMITER ;
+mysql>
+mysql> SELECT Income_Level(3000) AS Income_Level;
++--------------+
+| Income_Level |
++--------------+
+| Low Income   |
++--------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT Income_Level(4500) AS Income_Level;
++--------------+
+| Income_Level |
++--------------+
+| Avg Income   |
++--------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT Income_Level(6000) AS Income_Level;
++--------------+
+| Income_Level |
++--------------+
+| High Income  |
++--------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT Income_Loop() AS Final_Income;
++--------------+
+| Final_Income |
++--------------+
+|         4000 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql>

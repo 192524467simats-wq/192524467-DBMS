@@ -1,0 +1,82 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 16
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> USE DBMS_LAB;
+Database changed
+mysql>
+mysql> DROP TABLE IF EXISTS DBMS_Stud;
+Query OK, 0 rows affected, 1 warning (0.09 sec)
+
+mysql>
+mysql> CREATE TABLE DBMS_Stud
+    -> (
+    ->     RegNo INT AUTO_INCREMENT PRIMARY KEY,
+    ->     Name VARCHAR(20),
+    ->     Department VARCHAR(20)
+    -> );
+Query OK, 0 rows affected (0.10 sec)
+
+mysql>
+mysql> INSERT INTO DBMS_Stud (Name, Department)
+    -> VALUES
+    -> ('Arun','CSE'),
+    -> ('Priya','IT'),
+    -> ('Karthik','ECE'),
+    -> ('Divya','CSE'),
+    -> ('Ramesh','IT');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> SELECT * FROM DBMS_Stud;
++-------+---------+------------+
+| RegNo | Name    | Department |
++-------+---------+------------+
+|     1 | Arun    | CSE        |
+|     2 | Priya   | IT         |
+|     3 | Karthik | ECE        |
+|     4 | Divya   | CSE        |
+|     5 | Ramesh  | IT         |
++-------+---------+------------+
+5 rows in set (0.01 sec)
+
+mysql>
+mysql> ALTER TABLE DBMS_Stud
+    -> MODIFY RegNo INT;
+Query OK, 5 rows affected (0.07 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT INTO DBMS_Stud
+    -> VALUES
+    -> (101,'Anu','CSE'),
+    -> (102,'Rahul','IT');
+Query OK, 2 rows affected (0.00 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> SELECT * FROM DBMS_Stud;
++-------+---------+------------+
+| RegNo | Name    | Department |
++-------+---------+------------+
+|     1 | Arun    | CSE        |
+|     2 | Priya   | IT         |
+|     3 | Karthik | ECE        |
+|     4 | Divya   | CSE        |
+|     5 | Ramesh  | IT         |
+|   101 | Anu     | CSE        |
+|   102 | Rahul   | IT         |
++-------+---------+------------+
+7 rows in set (0.02 sec)
+
+mysql>
